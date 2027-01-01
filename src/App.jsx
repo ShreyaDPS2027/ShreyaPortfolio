@@ -132,29 +132,11 @@ function App() {
               <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(103,232,249,.16),transparent_38%),linear-gradient(145deg,transparent_45%,rgba(139,92,246,.13))]" />
               <div aria-hidden="true" className="absolute left-1/2 top-[16%] h-56 w-56 -translate-x-1/2 rounded-full border border-cyan-100/10 sm:h-64 sm:w-64" />
               <div aria-hidden="true" className="absolute left-1/2 top-[21%] h-48 w-48 -translate-x-1/2 rounded-full border border-violet-100/10 sm:h-56 sm:w-56" />
-              <svg role="img" aria-label="Illustrated portrait placeholder" viewBox="0 0 400 460" className="absolute inset-0 h-full w-full">
-                <defs>
-                  <linearGradient id="portrait-bg" x1="0" x2="1" y1="0" y2="1">
-                    <stop stopColor="#67e8f9" stopOpacity=".2" />
-                    <stop offset="1" stopColor="#a78bfa" stopOpacity=".18" />
-                  </linearGradient>
-                  <linearGradient id="portrait-shirt" x1="0" x2="1" y1="0" y2="1">
-                    <stop stopColor="#243653" />
-                    <stop offset="1" stopColor="#161d37" />
-                  </linearGradient>
-                </defs>
-                <circle cx="200" cy="170" r="127" fill="url(#portrait-bg)" />
-                <path d="M86 460c9-92 45-137 114-137s105 45 114 137H86Z" fill="url(#portrait-shirt)" stroke="#a5f3fc" strokeOpacity=".22" strokeWidth="2" />
-                <path d="M159 322c4 23 18 39 41 39s37-16 41-39l-15-23h-52l-15 23Z" fill="#b77964" />
-                <ellipse cx="200" cy="202" rx="76" ry="91" fill="#d49a7e" />
-                <path d="M125 196c-9-67 24-112 82-112 50 0 80 37 74 105-9-20-24-34-43-42-21 22-57 34-111 34l-2 15Z" fill="#182033" />
-                <path d="M147 205c12-8 24-8 35 0m36 0c12-8 24-8 35 0" fill="none" stroke="#382a2d" strokeLinecap="round" strokeWidth="4" />
-                <circle cx="166" cy="218" r="3.5" fill="#172033" />
-                <circle cx="235" cy="218" r="3.5" fill="#172033" />
-                <path d="M190 254c7 5 14 5 21 0" fill="none" stroke="#985e56" strokeLinecap="round" strokeWidth="3" />
-                <path d="m160 328 40 42 40-42" fill="#0d1528" stroke="#67e8f9" strokeOpacity=".25" strokeWidth="2" />
-                <path d="M148 366 200 414l52-48" fill="none" stroke="#8b78df" strokeOpacity=".55" strokeWidth="2" />
-              </svg>
+              <img
+                src="/me.jpg"
+                alt="Shreya Shukla"
+                className="absolute inset-0 h-full w-full object-cover object-center"
+              />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#080d1b]/95 via-[#080d1b]/45 to-transparent px-6 pb-6 pt-24">
                 <p className="text-xs font-medium tracking-[.2em] text-cyan-200 uppercase">A little about me</p>
                 <p className="mt-2 text-lg font-medium text-white">Ideas, curiosity & impact.</p>
