@@ -133,7 +133,7 @@ function App() {
               <div aria-hidden="true" className="absolute left-1/2 top-[16%] h-56 w-56 -translate-x-1/2 rounded-full border border-cyan-100/10 sm:h-64 sm:w-64" />
               <div aria-hidden="true" className="absolute left-1/2 top-[21%] h-48 w-48 -translate-x-1/2 rounded-full border border-violet-100/10 sm:h-56 sm:w-56" />
               <img
-                src="/me.jpg"
+                src={`${import.meta.env.BASE_URL}me.jpg`}
                 alt="Shreya Shukla"
                 className="absolute inset-0 h-full w-full object-cover object-center"
               />
