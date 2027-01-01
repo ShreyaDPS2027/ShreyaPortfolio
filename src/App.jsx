@@ -1,3 +1,7 @@
+import { useEffect, useState } from "react";
+
+const heroRoles = ["Aspiring Entrepreneur", "AI Enthusiast", "Future Innovator"];
+
 function ArrowUpRight() {
   return (
     <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="h-4 w-4">
@@ -7,6 +11,50 @@ function ArrowUpRight() {
 }
 
 function App() {
+  const [animatedRole, setAnimatedRole] = useState({
+    roleIndex: 0,
+    text: heroRoles[0],
+    deleting: false,
+  });
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return undefined;
+    }
+
+    const currentRole = heroRoles[animatedRole.roleIndex];
+    const isComplete = !animatedRole.deleting && animatedRole.text === currentRole;
+    const isEmpty = animatedRole.deleting && animatedRole.text.length === 0;
+    const delay = isComplete ? 1400 : isEmpty ? 220 : animatedRole.deleting ? 45 : 90;
+
+    const timeout = window.setTimeout(() => {
+      setAnimatedRole((current) => {
+        const role = heroRoles[current.roleIndex];
+
+        if (!current.deleting && current.text === role) {
+          return { ...current, deleting: true };
+        }
+
+        if (current.deleting && current.text.length === 0) {
+          return {
+            roleIndex: (current.roleIndex + 1) % heroRoles.length,
+            text: "",
+            deleting: false,
+          };
+        }
+
+        return {
+          ...current,
+          text: current.deleting
+            ? current.text.slice(0, -1)
+            : role.slice(0, current.text.length + 1),
+        };
+      });
+    }, delay);
+
+    return () => window.clearTimeout(timeout);
+  }, [animatedRole]);
+
   const navLinks = [
     ["Home", "#home"],
     ["About", "#about"],
@@ -71,8 +119,21 @@ function App() {
         .hero-enter { animation: float-in .8s cubic-bezier(.2,.8,.2,1) both; }
         .hero-enter-delay { animation: float-in .8s .14s cubic-bezier(.2,.8,.2,1) both; }
         .portrait-drift { animation: drift 6s ease-in-out infinite; }
+        @keyframes caret-blink {
+          50% { opacity: 0; }
+        }
+        .typewriter-caret {
+          display: inline-block;
+          width: 2px;
+          height: .9em;
+          margin-left: .1em;
+          vertical-align: -.08em;
+          background: #67e8f9;
+          animation: caret-blink .85s step-end infinite;
+        }
         @media (prefers-reduced-motion: reduce) {
           *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+          .typewriter-caret { animation: none; }
         }
       `}</style>
 
@@ -80,7 +141,7 @@ function App() {
         <nav aria-label="Main navigation" className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.035] px-5 py-4 backdrop-blur-xl sm:px-6">
           <a href="#home" className="group flex items-center gap-3 text-sm font-semibold tracking-wide text-white">
             <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-cyan-300 to-violet-400 text-xs font-black tracking-tight text-[#09101f] transition-transform group-hover:rotate-6">SS</span>
-            <span>SHREYA SHUKLA<span className="text-cyan-300">.</span></span>
+            <span>SHREYA SHUKLA</span>
           </a>
           <div className="order-3 flex w-full items-center justify-between gap-4 overflow-x-auto pb-1 text-xs text-slate-400 sm:order-none sm:w-auto sm:justify-center sm:gap-7 sm:pb-0 sm:text-sm">
             {navLinks.map(([label, href]) => (
@@ -107,11 +168,13 @@ function App() {
             </div>
             <p className="hero-enter text-sm font-medium tracking-[.22em] text-slate-400 uppercase">Hello, I&apos;m</p>
             <h1 className="hero-enter mt-3 text-5xl leading-[1.06] font-semibold tracking-[-.055em] text-white sm:text-6xl lg:text-7xl">
-              Shreya Shukla<span className="text-cyan-300">.</span>
+              Shreya Shukla
             </h1>
             <h2 className="hero-enter-delay mt-6 max-w-2xl text-2xl leading-snug font-medium tracking-tight text-slate-300 sm:text-3xl lg:text-[2.6rem]">
-              Aspiring Entrepreneur |
-              <span className="block bg-gradient-to-r from-cyan-200 via-cyan-300 to-violet-300 bg-clip-text text-transparent">AI Enthusiast | Future Innovator</span>
+              <span className="sr-only">Aspiring Entrepreneur, AI Enthusiast, and Future Innovator</span>
+              <span aria-hidden="true" className="block min-h-[1.25em] bg-gradient-to-r from-cyan-200 via-cyan-300 to-violet-300 bg-clip-text text-transparent">
+                {animatedRole.text}<span className="typewriter-caret" />
+              </span>
             </h2>
             <p className="hero-enter-delay mt-6 max-w-xl text-base leading-7 text-slate-400 sm:text-lg sm:leading-8">
               I&apos;m interested in creating businesses and solving problems, exploring artificial intelligence and emerging technologies, and developing new ideas and solutions.
@@ -245,7 +308,7 @@ function App() {
       </main>
 
       <footer className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 border-t border-white/[0.08] px-5 py-7 text-xs text-slate-500 sm:flex-row sm:px-8 lg:px-12">
-        <a href="#home" className="font-semibold tracking-wide text-slate-300">SHREYA SHUKLA<span className="text-cyan-300">.</span></a>
+        <a href="#home" className="font-semibold tracking-wide text-slate-300">SHREYA SHUKLA</a>
         <p>Entrepreneurship · AI · Innovation · © {new Date().getFullYear()} Shreya Shukla</p>
         <a href="#home" className="transition hover:text-cyan-200">Back to top ↑</a>
       </footer>
