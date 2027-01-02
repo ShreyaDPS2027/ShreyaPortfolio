@@ -199,6 +199,7 @@ function App() {
                 src={`${import.meta.env.BASE_URL}me.jpg`}
                 alt="Shreya Shukla"
                 className="absolute inset-0 h-full w-full object-cover object-center"
+                fetchPriority="high"
               />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#080d1b]/95 via-[#080d1b]/45 to-transparent px-6 pb-6 pt-24">
                 <p className="text-xs font-medium tracking-[.2em] text-cyan-200 uppercase">A little about me</p>
