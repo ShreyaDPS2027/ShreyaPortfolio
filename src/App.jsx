@@ -263,7 +263,9 @@ function PortfolioHome() {
                         <span className={`rounded-full border px-2.5 py-1 text-[10px] font-medium ${
                           project.status === "Live"
                             ? "border-cyan-300/25 bg-cyan-300/[0.08] text-cyan-100"
-                            : "border-violet-300/25 bg-violet-300/[0.08] text-violet-100"
+                            : project.status === "In Development"
+                              ? "border-blue-300/25 bg-blue-300/[0.08] text-blue-100"
+                              : "border-violet-300/25 bg-violet-300/[0.08] text-violet-100"
                         }`}>
                           {project.status}
                         </span>

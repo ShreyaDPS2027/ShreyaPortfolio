@@ -1,3 +1,17 @@
+function StatusBadge({ status }) {
+  const colorClasses = status === "Live"
+    ? "border-cyan-300/25 bg-cyan-300/[0.08] text-cyan-100"
+    : status === "In Development"
+      ? "border-blue-300/25 bg-blue-300/[0.08] text-blue-100"
+      : "border-violet-300/25 bg-violet-300/[0.08] text-violet-100";
+
+  return (
+    <span className={`rounded-full border px-3 py-1.5 text-xs font-medium ${colorClasses}`}>
+      {status}
+    </span>
+  );
+}
+
 function ProjectDetail({ project }) {
   const backToProjectsUrl = `${import.meta.env.BASE_URL}#projects`;
 
@@ -16,12 +30,12 @@ function ProjectDetail({ project }) {
 
         <div className="grid gap-4 md:grid-cols-2">
           <section className="rounded-3xl border border-white/10 bg-white/[0.025] p-6 sm:p-8">
-            <h2 className="text-sm font-semibold tracking-wide text-cyan-200">Project Overview</h2>
+            <h2 className="text-sm font-semibold tracking-wide text-cyan-200">{project.overviewTitle ?? "Project Overview"}</h2>
             <p className="mt-4 leading-7 text-slate-300">{project.overview}</p>
           </section>
 
           <section className="rounded-3xl border border-white/10 bg-white/[0.025] p-6 sm:p-8">
-            <h2 className="text-sm font-semibold tracking-wide text-cyan-200">Key Features</h2>
+            <h2 className="text-sm font-semibold tracking-wide text-cyan-200">{project.featuresTitle ?? "Key Features"}</h2>
             <ul className="mt-4 space-y-3 text-sm leading-6 text-slate-300">
               {project.keyFeatures.map((feature) => (
                 <li key={feature} className="flex gap-3">
@@ -34,7 +48,7 @@ function ProjectDetail({ project }) {
         </div>
 
         <section className="mt-4 rounded-3xl border border-white/10 bg-white/[0.025] p-6 sm:p-8">
-          <h2 className="text-sm font-semibold tracking-wide text-cyan-200">Technologies &amp; Status</h2>
+          <h2 className="text-sm font-semibold tracking-wide text-cyan-200">{project.technologiesTitle ?? "Technologies & Status"}</h2>
           <div className="mt-4 flex flex-wrap items-center gap-2">
             {project.technologies.length > 0 ? (
               project.technologies.map((technology) => (
@@ -45,15 +59,18 @@ function ProjectDetail({ project }) {
             ) : (
               <span className="text-sm text-slate-400">Technologies not specified</span>
             )}
-            <span className={`rounded-full border px-3 py-1.5 text-xs font-medium ${
-              project.status === "Live"
-                ? "border-cyan-300/25 bg-cyan-300/[0.08] text-cyan-100"
-                : "border-violet-300/25 bg-violet-300/[0.08] text-violet-100"
-            }`}>
-              {project.status}
-            </span>
+            {!project.statusTitle && <StatusBadge status={project.status} />}
           </div>
         </section>
+
+        {project.statusTitle && (
+          <section className="mt-4 rounded-3xl border border-white/10 bg-white/[0.025] p-6 sm:p-8">
+            <h2 className="text-sm font-semibold tracking-wide text-cyan-200">{project.statusTitle}</h2>
+            <div className="mt-4">
+              <StatusBadge status={project.status} />
+            </div>
+          </section>
+        )}
 
         {project.previewUrl && (
           <section className="mt-4 rounded-3xl border border-white/10 bg-white/[0.025] p-6 sm:p-8">
