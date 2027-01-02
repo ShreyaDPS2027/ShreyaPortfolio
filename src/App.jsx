@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import ProjectDetail from "./components/ProjectDetail.jsx";
+import { projects } from "./data/projects.js";
 
 const heroRoles = ["Aspiring Entrepreneur", "AI Enthusiast", "Future Innovator"];
 
@@ -10,7 +12,7 @@ function ArrowUpRight() {
   );
 }
 
-function App() {
+function PortfolioHome() {
   const [animatedRole, setAnimatedRole] = useState({
     roleIndex: 0,
     text: heroRoles[0],
@@ -75,33 +77,6 @@ function App() {
     {
       title: "Soft Skills",
       skills: ["Communication", "Teamwork", "Leadership", "Adaptability", "Continuous Learning"],
-    },
-  ];
-
-  const projects = [
-    {
-      title: "Personal Portfolio Website",
-      type: "Web Development",
-      description: "Designed and developed a modern, responsive personal portfolio to showcase my skills, interests, projects, and future ambitions. Built using React.js and Tailwind CSS, with assistance from GitHub Copilot.",
-      accent: "from-cyan-300/20 to-blue-500/5",
-    },
-    {
-      title: "AI-Powered Chatbot",
-      type: "Artificial Intelligence",
-      description: "An experimental AI chatbot project exploring conversational artificial intelligence and how AI can assist users with everyday questions.",
-      accent: "from-violet-400/20 to-fuchsia-500/5",
-    },
-    {
-      title: "Smart Student Study Assistant",
-      type: "AI & Education",
-      description: "A concept for an AI-powered learning assistant that could help students organize study schedules, understand complex topics, and improve productivity.",
-      accent: "from-blue-400/20 to-cyan-300/5",
-    },
-    {
-      title: "Startup Idea Explorer",
-      type: "Entrepreneurship & Innovation",
-      description: "A concept for a digital platform that helps aspiring entrepreneurs brainstorm business ideas, identify customer problems, and explore innovative solutions.",
-      accent: "from-fuchsia-400/15 to-violet-500/5",
     },
   ];
 
@@ -273,13 +248,27 @@ function App() {
             </div>
             <div className="mt-10 grid gap-4 md:grid-cols-3">
               {projects.map((project, index) => (
-                <article key={project.title} className={`group relative min-h-64 overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br ${project.accent} p-6 transition duration-300 hover:-translate-y-1 hover:border-white/20`}>
+                <a
+                  key={project.slug}
+                  href={`${import.meta.env.BASE_URL}projects/${project.slug}/`}
+                  aria-label={`View details for ${project.title}`}
+                  className={`group relative block min-h-64 overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br ${project.accent} p-6 transition duration-300 hover:-translate-y-1 hover:border-white/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-200`}
+                >
                   <div aria-hidden="true" className="absolute -right-10 -top-12 h-44 w-44 rounded-full border border-white/[0.08] transition-transform duration-500 group-hover:scale-125" />
                   <div aria-hidden="true" className="absolute -right-3 -top-5 h-32 w-32 rounded-full border border-white/[0.07]" />
                   <div className="relative flex h-full min-h-52 flex-col justify-between">
                     <div className="flex items-start justify-between">
-                      <span className="text-xs tracking-widest text-slate-500">{String(index + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}</span>
-                      <span className="grid h-10 w-10 place-items-center rounded-full border border-white/10 text-slate-300 transition group-hover:border-cyan-200/30 group-hover:text-cyan-200"><ArrowUpRight /></span>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-xs tracking-widest text-slate-500">{String(index + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}</span>
+                        <span className={`rounded-full border px-2.5 py-1 text-[10px] font-medium ${
+                          project.status === "Live"
+                            ? "border-cyan-300/25 bg-cyan-300/[0.08] text-cyan-100"
+                            : "border-violet-300/25 bg-violet-300/[0.08] text-violet-100"
+                        }`}>
+                          {project.status}
+                        </span>
+                      </div>
+                      <span aria-hidden="true" className="grid h-10 w-10 place-items-center rounded-full border border-white/10 text-slate-300 transition group-hover:border-cyan-200/30 group-hover:text-cyan-200"><ArrowUpRight /></span>
                     </div>
                     <div>
                       <p className="mb-2 text-xs font-medium tracking-wide text-cyan-100/70">{project.type}</p>
@@ -287,7 +276,7 @@ function App() {
                       <p className="mt-2 text-sm leading-6 text-slate-400">{project.description}</p>
                     </div>
                   </div>
-                </article>
+                </a>
               ))}
             </div>
           </div>
@@ -315,6 +304,15 @@ function App() {
       </footer>
     </div>
   );
+}
+
+function App() {
+  const path = window.location.pathname.split("/").filter(Boolean);
+  const project = path.length === 2 && path[0] === "projects"
+    ? projects.find(({ slug }) => slug === path[1])
+    : undefined;
+
+  return project ? <ProjectDetail project={project} /> : <PortfolioHome />;
 }
 
 export default App;
